@@ -449,7 +449,7 @@ brew install --cask --force cockpit-tools
 
 ### 前置要求
 
-- Node.js v18+
+- Node.js v22.12.0+
 - npm v9+
 - Rust（Tauri 运行时）
 

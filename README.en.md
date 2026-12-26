@@ -451,7 +451,7 @@ If the warning persists, download a version explicitly marked as signed and nota
 
 ### Prerequisites
 
-- Node.js v18+
+- Node.js v22.12.0+
 - npm v9+
 - Rust (Tauri runtime)
 

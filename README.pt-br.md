@@ -332,9 +332,9 @@ Se o aviso persistir, baixe uma versão explicitamente identificada como assinad
 
 ## Desenvolvimento & Compilação
 
-### Pré-requisitps
+### Pré-requisitos
 
-- Node.js v18+
+- Node.js v22.12.0+
 - npm v9+
 - Rust (Tauri runtime)
 
