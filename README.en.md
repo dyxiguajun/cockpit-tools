@@ -1,6 +1,19 @@
-# Cockpit Tools
+<p align="center">
+  <img src="src-tauri/icons/128x128.png" width="72" alt="Cockpit Tools">
+</p>
+
+<h1 align="center">Cockpit Tools</h1>
+
+<p align="center">
+  <a href="src-tauri/Cargo.toml"><img src="https://img.shields.io/badge/Tauri%202-126172?style=flat&amp;logo=tauri&amp;logoColor=white" alt="Tauri 2"></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/Rust-A24520?style=flat&amp;logo=rust&amp;logoColor=white" alt="Rust"></a>
+  <a href="src/App.tsx"><img src="https://img.shields.io/badge/React-164A63?style=flat&amp;logo=react&amp;logoColor=white" alt="React"></a>
+  <a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-245D9C?style=flat&amp;logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
+</p>
 
 English · [Portuguese (BR)](README.pt-br.md) · [한국어](README.ko.md) · [简体中文](README.md)
+
+This is a personal fork of [Cockpit Tools](https://github.com/jlcodes99/cockpit-tools). The statistics and releases below refer to the upstream project. [Dashboard preview](docs/images/dashboard_overview.png)
 
 [![GitHub stars](https://img.shields.io/github/stars/jlcodes99/cockpit-tools?style=flat&color=gold)](https://github.com/jlcodes99/cockpit-tools)
 [![GitHub downloads](https://img.shields.io/github/downloads/jlcodes99/cockpit-tools/total?style=flat&color=blue)](https://github.com/jlcodes99/cockpit-tools/releases)
@@ -446,6 +459,14 @@ The new macOS release pipeline verifies Developer ID signatures, Apple notarizat
 If the warning persists, download a version explicitly marked as signed and notarized from the [official Releases](https://github.com/jlcodes99/cockpit-tools/releases), verify `SHA256SUMS.txt`, and reinstall. Historical unsigned packages, local development builds and modified apps may still be blocked. Do not assume that a security warning is a false alarm; normal installation does not require disabling Gatekeeper or removing quarantine attributes. When reporting a persistent issue, include the version, processor architecture and full message.
 
 ---
+
+## Built with
+
+| Feature | Implementation |
+| --- | --- |
+| Desktop UI | [React · TypeScript](src/App.tsx) |
+| Native services | [Rust · Tauri](src-tauri/src/lib.rs) |
+| Build configuration | [Vite](vite.config.ts) · [Cargo](Cargo.toml) · [npm](package.json) |
 
 ## Development & Build
 

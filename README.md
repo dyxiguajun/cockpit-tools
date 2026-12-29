@@ -1,6 +1,19 @@
-# Cockpit Tools
+<p align="center">
+  <img src="src-tauri/icons/128x128.png" width="72" alt="Cockpit Tools">
+</p>
+
+<h1 align="center">Cockpit Tools</h1>
+
+<p align="center">
+  <a href="src-tauri/Cargo.toml"><img src="https://img.shields.io/badge/Tauri%202-126172?style=flat&amp;logo=tauri&amp;logoColor=white" alt="Tauri 2"></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/Rust-A24520?style=flat&amp;logo=rust&amp;logoColor=white" alt="Rust"></a>
+  <a href="src/App.tsx"><img src="https://img.shields.io/badge/React-164A63?style=flat&amp;logo=react&amp;logoColor=white" alt="React"></a>
+  <a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-245D9C?style=flat&amp;logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
+</p>
 
 [English](README.en.md) · [Portuguese (BR)](README.pt-br.md) · [한국어](README.ko.md) · 简体中文
+
+这是 [Cockpit Tools](https://github.com/jlcodes99/cockpit-tools) 的个人分叉。下方统计与发布链接来自上游。 [查看仪表盘](docs/images/dashboard_overview.png)
 
 [![GitHub stars](https://img.shields.io/github/stars/jlcodes99/cockpit-tools?style=flat&color=gold)](https://github.com/jlcodes99/cockpit-tools)
 [![GitHub downloads](https://img.shields.io/github/downloads/jlcodes99/cockpit-tools/total?style=flat&color=blue)](https://github.com/jlcodes99/cockpit-tools/releases)
@@ -444,6 +457,14 @@ brew install --cask --force cockpit-tools
 如果仍提示损坏，请从[官方 Releases](https://github.com/jlcodes99/cockpit-tools/releases)重新下载已注明签名与公证的版本，核对 `SHA256SUMS.txt` 并重新安装。历史未签名包、本地开发包或被修改的应用仍可能被拦截；不要直接把安全警告视为误报，也不需要默认关闭 Gatekeeper 或移除隔离属性。问题持续时，请提供版本、芯片架构及完整提示。
 
 ---
+
+## 技术栈与源码
+
+| 功能 | 实现 |
+| --- | --- |
+| 桌面界面 | [React · TypeScript](src/App.tsx) |
+| 原生功能 | [Rust · Tauri](src-tauri/src/lib.rs) |
+| 构建配置 | [Vite](vite.config.ts) · [Cargo](Cargo.toml) · [npm](package.json) |
 
 ## 开发与构建
 

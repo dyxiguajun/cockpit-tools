@@ -1,6 +1,19 @@
-# Cockpit Tools
+<p align="center">
+  <img src="src-tauri/icons/128x128.png" width="72" alt="Cockpit Tools">
+</p>
+
+<h1 align="center">Cockpit Tools</h1>
+
+<p align="center">
+  <a href="src-tauri/Cargo.toml"><img src="https://img.shields.io/badge/Tauri%202-126172?style=flat&amp;logo=tauri&amp;logoColor=white" alt="Tauri 2"></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/Rust-A24520?style=flat&amp;logo=rust&amp;logoColor=white" alt="Rust"></a>
+  <a href="src/App.tsx"><img src="https://img.shields.io/badge/React-164A63?style=flat&amp;logo=react&amp;logoColor=white" alt="React"></a>
+  <a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-245D9C?style=flat&amp;logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
+</p>
 
 [English](README.en.md) · [Portuguese (BR)](README.pt-br.md) · [简体中文](README.md) · 한국어
+
+[Cockpit Tools](https://github.com/jlcodes99/cockpit-tools)의 개인 포크입니다. 아래 통계와 릴리스는 원본 프로젝트 기준입니다. [대시보드 미리보기](docs/images/dashboard_overview.png)
 
 [![GitHub stars](https://img.shields.io/github/stars/jlcodes99/cockpit-tools?style=flat&color=gold)](https://github.com/jlcodes99/cockpit-tools)
 [![GitHub downloads](https://img.shields.io/github/downloads/jlcodes99/cockpit-tools/total?style=flat&color=blue)](https://github.com/jlcodes99/cockpit-tools/releases)
@@ -398,6 +411,14 @@ macOS의 보안 메커니즘 때문에 App Store에서 내려받지 않은 앱�
 2.  **또는**: "시스템 설정" → "개인정보 보호 및 보안"에서 "그래도 열기"를 클릭하십시오.
 
 ---
+
+## 기술 스택
+
+| 구성 요소 | 구현 |
+| --- | --- |
+| 데스크톱 화면 | [React · TypeScript](src/App.tsx) |
+| 네이티브 서비스 | [Rust · Tauri](src-tauri/src/lib.rs) |
+| 빌드 설정 | [Vite](vite.config.ts) · [Cargo](Cargo.toml) · [npm](package.json) |
 
 ## 개발 및 빌드
 
