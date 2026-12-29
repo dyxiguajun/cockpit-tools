@@ -22,10 +22,12 @@ import './styles/scrollbars.css';
 initErrorReporter();
 recordFrontendStage("script_loaded");
 setBootSplashStage("script_loaded");
-void initI18n();
-
 void (async () => {
-  const { default: App } = await import("./App");
+  // Load the selected locale in parallel with the app, before the first paint.
+  const [{ default: App }] = await Promise.all([
+    import("./App"),
+    initI18n().catch(() => console.warn("Locale unavailable, using English.")),
+  ]);
 
   const rootElement = document.getElementById("root");
   if (!rootElement) {

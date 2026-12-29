@@ -1,7 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import enResources from '../locales/en.json';
-import zhCnResources from '../locales/zh-CN.json';
 
 type LocaleModule = { default: Record<string, unknown> };
 
@@ -37,6 +36,7 @@ export const supportedLanguages = [
 ];
 
 const localeLoaders: Record<string, () => Promise<LocaleModule>> = {
+  'zh-cn': () => import('../locales/zh-CN.json'),
   'zh-tw': () => import('../locales/zh-tw.json'),
   ja: () => import('../locales/ja.json'),
   es: () => import('../locales/es.json'),
@@ -106,27 +106,16 @@ function getSavedLanguage(): string {
   }
 }
 
-function getBootstrapLanguage(savedLanguage: string): string {
-  if (savedLanguage === 'zh-cn') {
-    return 'zh-cn';
-  }
-  return 'en';
-}
+function bootstrapI18n(): void {
+  if (i18nBootstrapped) return;
 
-function bootstrapI18n(savedLanguage: string): string {
-  if (i18nBootstrapped) {
-    return getBootstrapLanguage(savedLanguage);
-  }
-
-  const bootstrapLanguage = getBootstrapLanguage(savedLanguage);
   i18n
     .use(initReactI18next)
     .init({
       resources: {
         en: { translation: enResources },
-        'zh-cn': { translation: zhCnResources },
       },
-      lng: bootstrapLanguage,
+      lng: 'en',
       fallbackLng: 'en',
       supportedLngs: supportedLanguages,
       lowerCaseLng: true,
@@ -138,9 +127,7 @@ function bootstrapI18n(savedLanguage: string): string {
     });
 
   loadedLanguages.add('en');
-  loadedLanguages.add('zh-cn');
   i18nBootstrapped = true;
-  return bootstrapLanguage;
 }
 
 export async function initI18n(): Promise<void> {
@@ -149,16 +136,17 @@ export async function initI18n(): Promise<void> {
   }
 
   const savedLanguage = getSavedLanguage();
-  const bootstrapLanguage = bootstrapI18n(savedLanguage);
+  bootstrapI18n();
 
   initPromise = (async () => {
-    if (savedLanguage !== bootstrapLanguage) {
-      await ensureLanguageResources(savedLanguage);
-    }
+    await ensureLanguageResources(savedLanguage);
     if (i18n.language !== savedLanguage) {
       await i18n.changeLanguage(savedLanguage);
     }
-  })();
+  })().catch((error) => {
+    initPromise = null;
+    throw error;
+  });
 
   return initPromise;
 }
