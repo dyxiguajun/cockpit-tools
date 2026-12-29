@@ -377,11 +377,7 @@ brew tap jlcodes99/cockpit-tools https://github.com/jlcodes99/cockpit-tools
 brew install --cask cockpit-tools
 ```
 
-macOS에서 "앱이 손상되었습니다" 경고가 표시되면 `--no-quarantine` 옵션으로 설치할 수도 있습니다:
-
-```bash
-brew install --cask --no-quarantine cockpit-tools
-```
+정식 macOS 배포 절차에는 Apple Developer ID 서명과 공증이 포함됩니다. 설치 전 해당 릴리스의 서명 및 공증 여부를 확인하세요.
 
 Homebrew에서 이미 앱이 있다고 알린다면(예: `already an App at '/Applications/Cockpit Tools.app'`), 기존 앱을 삭제한 뒤 다시 설치하십시오:
 
@@ -399,16 +395,8 @@ brew install --cask --force cockpit-tools
 ### 🛠️ 문제 해결 (Troubleshooting)
 
 #### macOS에서 "앱이 손상되어 열 수 없습니다"라고 표시되나요?
-macOS의 보안 메커니즘 때문에 App Store에서 내려받지 않은 앱은 이 경고를 표시할 수 있습니다. 현재 오픈소스 공개 방식은 아직 Apple Developer ID 서명과 공증을 사용하지 않아, 일부 macOS 버전에서는 더 엄격한 Gatekeeper 안내가 표시됩니다. 아래 방법으로 빠르게 해결할 수 있습니다:
 
-1.  **명령행 수정** (권장):
-    터미널을 열고 다음 명령을 실행하십시오:
-    ```bash
-    sudo xattr -rd com.apple.quarantine "/Applications/Cockpit Tools.app"
-    ```
-    > **참고**: 앱 이름을 변경했다면 명령의 경로도 함께 수정하십시오.
-
-2.  **또는**: "시스템 설정" → "개인정보 보호 및 보안"에서 "그래도 열기"를 클릭하십시오.
+이전 버전이나 로컬 빌드에는 서명이 없을 수 있습니다. [공식 릴리스](https://github.com/jlcodes99/cockpit-tools/releases)에서 서명과 공증이 확인된 버전을 다시 내려받고, 체크섬을 `SHA256SUMS.txt`와 비교하세요. 경고가 계속되면 보안 설정을 해제하지 말고 macOS 버전, 칩 종류, 경고 문구를 확인하세요.
 
 ---
 
@@ -424,7 +412,7 @@ macOS의 보안 메커니즘 때문에 App Store에서 내려받지 않은 앱�
 
 ### 사전 준비
 
-- Node.js v18+
+- Node.js 22.12.0 이상 ([잠금 파일](package-lock.json)의 Electron 42 요구 사항)
 - npm v9+
 - Rust (Tauri 런타임)
 

@@ -353,9 +353,9 @@ Se o aviso persistir, baixe uma versão explicitamente identificada como assinad
 
 ## Desenvolvimento & Compilação
 
-### Pré-requisitps
+### Pré-requisitos
 
-- Node.js v18+
+- Node.js 22.12.0 ou superior, exigido pelo Electron 42 no [arquivo de dependências](package-lock.json)
 - npm v9+
 - Rust (Tauri runtime)
 

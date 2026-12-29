@@ -472,7 +472,7 @@ If the warning persists, download a version explicitly marked as signed and nota
 
 ### Prerequisites
 
-- Node.js v18+
+- Node.js 22.12.0 or later, required by Electron 42 in the [lockfile](package-lock.json)
 - npm v9+
 - Rust (Tauri runtime)
 

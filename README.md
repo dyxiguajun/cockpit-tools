@@ -470,7 +470,7 @@ brew install --cask --force cockpit-tools
 
 ### 前置要求
 
-- Node.js v18+
+- Node.js 22.12.0 或更高版本（[锁文件](package-lock.json)中的 Electron 42 要求此版本）
 - npm v9+
 - Rust（Tauri 运行时）
 
